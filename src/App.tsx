@@ -43,6 +43,11 @@ import {
   faqItems,
 } from "./data";
 
+const CONTATO_EMAIL = "nutri.tamiresrosa@gmail.com";
+const INSTAGRAM_URL = "https://instagram.com/nutri.tamiresrosa";
+const emailUrl = (subject: string, body?: string) =>
+  `mailto:${CONTATO_EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+
 export default function App() {
 const [darkMode, setDarkMode] = useState<boolean>(false);
 
@@ -56,7 +61,7 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
   const [expandedFaqId, setExpandedFaqId] = useState<string | null>(null);
   const [faqSearchQuery, setFaqSearchQuery] = useState<string>("");
 
-  // Form states for the WhatsApp Contact Generator
+  // Form states for the contact form (e-mail)
   const [clientName, setClientName] = useState<string>("");
   const [category, setCategory] = useState<string>("Gestante");
   const [childInfo, setChildInfo] = useState<string>("");
@@ -72,21 +77,16 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
 }, []);
 
 
-  // Handle WhatsApp message formatting & redirection
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+  // Monta o e-mail com os dados do formulário e abre o app de e-mail
+  const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const phone = "5551933802676";
     const greeting = `Olá, Nutri Tamires! Me chamo ${clientName || "visitante do site"}.`;
-    const interest = `Gostaria de agendar ou saber mais sobre atendimento para: *${category}*.`;
+    const interest = `Gostaria de agendar ou saber mais sobre atendimento para: ${category}.`;
     const details = childInfo ? `\nInformações adicionais (idade/nome do bebê): ${childInfo}` : "";
     const customMsg = messageText ? `\n\nMensagem: ${messageText}` : "";
-    
+
     const fullText = `${greeting}\n${interest}${details}${customMsg}`;
-    const encodedText = encodeURIComponent(fullText);
-    const whatsappUrl = `https://wa.me/${phone}?text=${encodedText}`;
-    
-    // Redirect without target="_blank"
-    window.location.href = whatsappUrl;
+    window.location.href = emailUrl(`Atendimento: ${category}`, fullText);
   };
 
   // Helper function to render Lucide icons dynamically
@@ -109,8 +109,8 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
     }
   };
 
-  const whatsappBaseUrl = "https://wa.me/5551933802676";
-  const whatsappConsultoriaUrl = `${whatsappBaseUrl}?text=Ol%C3%A1%20Tamires!%20Vi%20sobre%20a%20Consultoria%20Online%20no%20seu%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es.`;
+  const contatoBaseUrl = emailUrl("Agendamento de atendimento", "Olá, Nutri Tamires! Vi o seu site e gostaria de agendar um atendimento.");
+  const consultoriaUrl = emailUrl("Consultoria Online", "Olá, Tamires! Vi sobre a Consultoria Online no seu site e gostaria de saber mais informações.");
 
   return (
    <div class="min-h-screen bg-[#FCF8F5] dark:bg-[#120B0A] text-stone-800 dark:text-stone-100 transition-colors duration-300 font-sans selection:bg-pink-200 dark:selection:bg-rose-950/50">
@@ -168,14 +168,14 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
               {darkMode ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} className="text-stone-600" />}
             </button>
 
-            {/* WhatsApp CTA Button 1 */}
+            {/* Contato CTA Button 1 */}
             <a
-              href={whatsappBaseUrl}
+              href={contatoBaseUrl}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white rounded-full text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
-              id="whatsapp-btn-header"
+              id="contato-btn-header"
             >
-              <MessageCircle size={16} />
-              Falar no WhatsApp
+              <Mail size={16} />
+              Enviar e-mail
             </a>
           </div>
 
@@ -260,14 +260,14 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                   Nutricionista Materno-Infantil • CRN2 20431D
                 </span>
                 
-                {/* WhatsApp CTA Button 2 */}
+                {/* Contato CTA Button 2 */}
                 <a
-                  href={whatsappBaseUrl}
+                  href={contatoBaseUrl}
                   className="flex items-center justify-center gap-2 w-full py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-full text-sm font-semibold transition-all cursor-pointer"
-                  id="whatsapp-btn-mobile-nav"
+                  id="contato-btn-mobile-nav"
                 >
-                  <MessageCircle size={16} />
-                  Falar no WhatsApp
+                  <Mail size={16} />
+                  Enviar e-mail
                 </a>
               </div>
             </motion.div>
@@ -321,11 +321,11 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3"
               >
-                {/* WhatsApp CTA Button 3 */}
+                {/* Contato CTA Button 3 */}
                 <a
-                  href={whatsappBaseUrl}
+                  href={contatoBaseUrl}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-full text-xs sm:text-sm font-bold transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
-                  id="whatsapp-btn-hero"
+                  id="contato-btn-hero"
                 >
                   <MessageCircle size={16} />
                   Agendar Consulta
@@ -475,12 +475,12 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
             })}
           </div>
 
-          {/* Section Bottom CTA - WhatsApp CTA Button 4 */}
+          {/* Section Bottom CTA - Contato CTA Button 4 */}
           <div className="mt-12 text-center">
             <a
-              href={whatsappBaseUrl}
+              href={contatoBaseUrl}
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-pink-50 dark:bg-rose-950/20 hover:bg-pink-100 dark:hover:bg-rose-950/30 text-pink-700 dark:text-pink-300 font-bold rounded-full text-sm border border-pink-200/50 dark:border-rose-900/30 transition-all cursor-pointer"
-              id="whatsapp-btn-specialties"
+              id="contato-btn-specialties"
             >
               <MessageCircle size={16} className="fill-current text-pink-500" />
               Quero agendar meu atendimento personalizado
@@ -585,12 +585,12 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                 </div>
               </div>
 
-              {/* WhatsApp CTA Button 5 */}
+              {/* Contato CTA Button 5 */}
               <div className="pt-4">
                 <a
-                  href={whatsappBaseUrl}
+                  href={contatoBaseUrl}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-full text-sm transition-all shadow-sm hover:shadow-md cursor-pointer"
-                  id="whatsapp-btn-about"
+                  id="contato-btn-about"
                 >
                   <MessageCircle size={16} />
                   Agende sua avaliação com a Tamires
@@ -656,12 +656,12 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                   </div>
                   
                   {index === 2 && (
-                    /* WhatsApp CTA Button 6 */
+                    /* Contato CTA Button 6 */
                     <div className="pt-6">
                       <a
-                        href={whatsappBaseUrl}
+                        href={contatoBaseUrl}
                         className="w-full flex items-center justify-center gap-2 py-2.5 bg-pink-600 hover:bg-pink-700 text-white rounded-full text-xs font-semibold transition-all cursor-pointer"
-                        id="whatsapp-btn-steps"
+                        id="contato-btn-steps"
                       >
                         <MessageCircle size={14} />
                         Iniciar meu Acompanhamento
@@ -935,12 +935,12 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
             </p>
             <div className="pt-2">
               <a
-                href={`https://wa.me/5551933802676?text=${encodeURIComponent("Olá, Nutri Tamires! Estava lendo as dúvidas frequentes no site e gostaria de esclarecer uma dúvida sobre o seu acompanhamento.")}`}
+                href={emailUrl("Dúvida sobre o acompanhamento", "Olá, Nutri Tamires! Estava lendo as dúvidas frequentes no site e gostaria de esclarecer uma dúvida sobre o seu acompanhamento.")}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-full text-sm transition-all shadow-md cursor-pointer"
-                id="whatsapp-btn-faq-cta"
+                id="contato-btn-faq-cta"
               >
                 <MessageCircle size={16} />
-                Tirar Dúvida no WhatsApp
+                Tirar dúvida por e-mail
               </a>
             </div>
           </div>
@@ -1017,30 +1017,30 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
 
                 {/* Mini contact tokens */}
                 <div className="pt-4 border-t border-stone-200/50 dark:border-stone-800/50 space-y-2 text-xs text-stone-500 dark:text-stone-400 font-mono">
-                  <div className="flex items-center gap-2">
+                  <a href={`mailto:${CONTATO_EMAIL}`} className="flex items-center gap-2 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
                     <Mail size={12} />
                     <span>nutri.tamiresrosa@gmail.com</span>
-                  </div>
-                  <div className="flex items-center gap-2">
+                  </a>
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
                     <Instagram size={12} />
                     <span>@nutri.tamiresrosa</span>
-                  </div>
+                  </a>
                 </div>
 
               </div>
 
-              {/* Right Column: Interactive WhatsApp Form Generator */}
+              {/* Right Column: Contact form (e-mail) */}
               <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
                 <div className="space-y-2">
                   <h3 className="font-serif text-2xl font-bold text-stone-900 dark:text-stone-50">
                     Mande uma mensagem
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-sans">
-                    Preencha os dados abaixo para gerar um convite personalizado e abrir o WhatsApp imediatamente com sua mensagem formatada.
+                    Preencha os dados abaixo e o seu app de e-mail abre com a mensagem pronta para enviar. Se preferir, fale comigo pelo Instagram @nutri.tamiresrosa.
                   </p>
                 </div>
 
-                <form onSubmit={handleWhatsAppSubmit} className="space-y-3">
+                <form onSubmit={handleEmailSubmit} className="space-y-3">
                   {/* Name field */}
                   <div className="space-y-1">
                     <label htmlFor="clientName" className="text-[10px] font-bold text-stone-600 dark:text-stone-300 uppercase tracking-wide">
@@ -1107,14 +1107,14 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                     />
                   </div>
 
-                  {/* WhatsApp CTA Button 7 (Form submit) */}
+                  {/* Contato CTA Button 7 (Form submit) */}
                   <button
                     type="submit"
                     className="w-full flex items-center justify-center gap-2 py-3 bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-xl text-xs sm:text-sm transition-all duration-200 shadow-sm cursor-pointer mt-2"
-                    id="whatsapp-btn-form"
+                    id="contato-btn-form"
                   >
-                    <MessageCircle size={16} />
-                    Enviar Mensagem via WhatsApp
+                    <Mail size={16} />
+                    Enviar mensagem por e-mail
                   </button>
                 </form>
 
@@ -1163,13 +1163,6 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
               <h4 className="text-xs font-bold uppercase tracking-widest text-stone-200 font-sans">Contatos Oficiais</h4>
               
               <ul className="space-y-3 text-xs">
-                {/* WhatsApp CTA Button 8 */}
-                <li>
-                  <a href={whatsappBaseUrl} className="inline-flex items-center gap-2 text-stone-400 hover:text-white transition-colors" id="whatsapp-btn-footer">
-                    <MessageCircle size={14} className="text-pink-500" />
-                    <span>WhatsApp: (51) 93380-2676</span>
-                  </a>
-                </li>
                 <li>
                   <a href="mailto:nutri.tamiresrosa@gmail.com" className="inline-flex items-center gap-2 text-stone-400 hover:text-white transition-colors">
                     <Mail size={14} className="text-pink-500" />
@@ -1281,7 +1274,7 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                     <div>
                       <h4 className="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">3. Plano Prático & Acompanhamento</h4>
                       <p className="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 mt-0.5 leading-relaxed font-sans">
-                        Você recebe o planejamento alimentar adaptado à sua realidade e tem meu suporte contínuo via WhatsApp para orientar os próximos passos.
+                        Você recebe o planejamento alimentar adaptado à sua realidade e tem meu suporte contínuo para orientar os próximos passos.
                       </p>
                     </div>
                   </div>
@@ -1291,9 +1284,9 @@ const [darkMode, setDarkMode] = useState<boolean>(false);
                 {/* Bottom Action */}
                 <div className="pt-4 border-t border-stone-200/50 dark:border-stone-800/60 flex flex-col gap-2">
                   <a
-                    href={whatsappConsultoriaUrl}
+                    href={consultoriaUrl}
                     className="w-full flex items-center justify-center gap-2 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-xl text-xs sm:text-sm transition-all shadow-sm cursor-pointer"
-                    id="whatsapp-btn-modal-consulting"
+                    id="contato-btn-modal-consulting"
                   >
                     <MessageCircle size={15} />
                     Saber sobre a Consultoria Online

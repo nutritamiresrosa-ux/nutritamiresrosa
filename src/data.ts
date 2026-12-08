@@ -82,7 +82,7 @@ export const steps: Step[] = [
   {
     number: "01",
     title: "Agendamento e Triagem",
-    description: "Primeiro contato rápido e acolhedor via WhatsApp. Realizamos uma breve triagem para entender o seu momento (tentante, gestante, introdução alimentar) e agendar o melhor horário para você.",
+    description: "Primeiro contato rápido e acolhedor por e-mail ou pelo Instagram. Realizamos uma breve triagem para entender o seu momento (tentante, gestante, introdução alimentar) e agendar o melhor horário para você.",
   },
   {
     number: "02",
@@ -92,7 +92,7 @@ export const steps: Step[] = [
   {
     number: "03",
     title: "Plano & Acompanhamento",
-    description: "Você recebe o plano alimentar prático, receitas exclusivas e guias ilustrados de apoio no app. Além disso, conta com suporte contínuo via WhatsApp direto comigo para ajustar detalhes e sanar dúvidas.",
+    description: "Você recebe o plano alimentar prático, receitas exclusivas e guias ilustrados de apoio no app. Além disso, conta com suporte contínuo direto comigo para ajustar detalhes e sanar dúvidas.",
   },
 ];
 
@@ -141,13 +141,13 @@ export const faqItems: FaqItem[] = [
     id: "faq-online",
     category: "consultas",
     question: "Como funciona a consulta online? Tem a mesma eficácia?",
-    answer: "Com certeza! A consulta online é realizada por videochamada segura e tem duração média de 1h a 1h30, mantendo o mesmo carinho, profundidade e eficácia da presencial. Analisamos exames laboratoriais, a rotina diária da família e o comportamento alimentar de forma integral. Todo o plano alimentar, receitas e guias de apoio são enviados através de um aplicativo móvel exclusivo, e você conta com suporte contínuo diretamente comigo pelo WhatsApp.",
+    answer: "Com certeza! A consulta online é realizada por videochamada segura e tem duração média de 1h a 1h30, mantendo o mesmo carinho, profundidade e eficácia da presencial. Analisamos exames laboratoriais, a rotina diária da família e o comportamento alimentar de forma integral. Todo o plano alimentar, receitas e guias de apoio são enviados através de um aplicativo móvel exclusivo, e você conta com suporte contínuo diretamente comigo.",
   },
   {
     id: "faq-consultoria-online",
     category: "consultas",
     question: "O que é e como funciona a Consultoria Online?",
-    answer: "A Consultoria Online é um formato dinâmico desenvolvido para quem tem a rotina muito corrida e não dispõe de tempo para uma consulta longa imediata. O processo começa com o envio de um questionário de anamnese detalhado que você preenche no seu ritmo. Com base nas suas respostas, eu analiso todo o cenário, realizamos uma rápida conversa de alinhamento por videochamada (se necessário) e estruturo seu plano de forma super prática, mantendo suporte diário via WhatsApp.",
+    answer: "A Consultoria Online é um formato dinâmico desenvolvido para quem tem a rotina muito corrida e não dispõe de tempo para uma consulta longa imediata. O processo começa com o envio de um questionário de anamnese detalhado que você preenche no seu ritmo. Com base nas suas respostas, eu analiso todo o cenário, realizamos uma rápida conversa de alinhamento por videochamada (se necessário) e estruturo seu plano de forma super prática, mantendo suporte diário direto comigo.",
   },
   {
     id: "faq-diferenca-consulta-consultoria",
@@ -159,7 +159,7 @@ export const faqItems: FaqItem[] = [
     id: "faq-suporte",
     category: "consultas",
     question: "Quanto tempo dura o acompanhamento após a consulta?",
-    answer: "Você terá suporte contínuo e diário via WhatsApp diretamente comigo por 30 dias corridos após a entrega do seu plano alimentar personalizado. Esse canal serve para tirar dúvidas rápidas, enviar fotos de pratos/rótulos de produtos e fazer pequenos ajustes na dieta conforme a rotina do bebê, da gestante ou da criança.",
+    answer: "Você terá suporte contínuo e diário diretamente comigo por 30 dias corridos após a entrega do seu plano alimentar personalizado. Esse canal serve para tirar dúvidas rápidas, enviar fotos de pratos/rótulos de produtos e fazer pequenos ajustes na dieta conforme a rotina do bebê, da gestante ou da criança.",
   },
   {
     id: "faq-locais",
@@ -195,6 +195,6 @@ export const faqItems: FaqItem[] = [
     id: "faq-convenios",
     category: "pagamentos",
     question: "Você atende por convênios médicos ou planos de saúde?",
-    answer: "Meus atendimentos são exclusivamente particulares, o que me permite realizar consultas longas e humanizadas, prestar suporte diário via WhatsApp e criar estratégias totalmente individualizadas e focadas no desenvolvimento da sua família, sem as limitações e pressões de tempo dos planos de saúde.",
+    answer: "Meus atendimentos são exclusivamente particulares, o que me permite realizar consultas longas e humanizadas, prestar suporte diário e criar estratégias totalmente individualizadas e focadas no desenvolvimento da sua família, sem as limitações e pressões de tempo dos planos de saúde.",
   },
 ];
